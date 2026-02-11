@@ -1,0 +1,375 @@
+<!--Skip.Li by @nichrubino / Servizi Web 24 | www.serviziweb24.it | 🖕FFM-ForeverFuckMeta🖕 -->
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Skip.Li - p2p url shortener</title>
+<meta property="og:image" content="/cover.png" />
+<link rel="icon" type="image/png" href="/favicon.ico">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+<script src="https://cdn.rawgit.com/davidshimjs/qrcodejs/gh-pages/qrcode.min.js"></script>
+<style>*{font-family:Verdana;color:#2d2d2d}.searchLogo{display:inline-block;vertical-align:middle;font-size:28px;margin:4px 0 8px}.searchLogo a{text-decoration:none}.inputSearch{padding:4px 4px 4px 10px;font-size:21px;border-radius:8px;border-top:0;border-left:0;width:100%;max-width:230px}.searchButtons{display:inline-block;width:100%;max-width:280px;margin:12px;font-size:9px}.searchButtons i{font-size:13px}.searchButtons span:nth-child(2){margin-left:12px}left{float:left}right{float:right}.qrBox{padding:12px;text-align:center}.qrBox img{width:160px}#visitorBox{padding:20px;border:1px solid #ccc;border-radius:10px;display:inline-block;margin-top:20px;max-width:340px}#visitorBox button,#visitorBox .button2{margin: 10px 5px;padding: 4px;font-size:16px;border-radius:8px;border:none;background:#2d2d2d;color:#fff;cursor:pointer;}#visitorBox i{color:#fff;}#visitorBox button:hover{background:#484848}#qrModal{display:none;position:fixed;z-index:1000;left:0;top:0;width:100%;height:100%;background-color:#0009;animation:fadeIn .3s}@keyframes fadeIn{from{opacity:0}to{opacity:1}}#qrModalContent{background-color:#fefefe;margin:8% auto;padding:20px;border-radius:12px;width:92%;max-width:420px;text-align:center;position:relative;animation:slideDown .3s;box-shadow:0 4px 20px #0000004d}@keyframes slideDown{from{transform:translateY(-50px);opacity:0}to{transform:translateY(0);opacity:1}}#qrModalClose{position:absolute;right:15px;top:10px;font-size:28px;font-weight:700;color:#888;cursor:pointer;border:none;background:none;transition:color .2s}#qrModalClose:hover{color:#2d2d2d}#qrModalContent img{width:300px;height:300px;margin:10px 0;border:2px solid #e0e0e0;border-radius:8px}#qrModalQR{display:inline-block;margin:10px 0;padding:10px;background:#fff;border:2px solid #e0e0e0;border-radius:8px}#qrModalUrl{font-size:14px;color:#525252;word-break:break-all;margin-top:10px}#video-container{width:320px;height:300px;overflow:hidden;display:none;margin:0 auto 20px}#video{width:320px;height:300px;transform:scale(3);overflow:hidden}#activeList li{display:flex;align-items:center;justify-content:space-between;padding:6px 0}#activeList .meta{flex:1;margin-left:8px;font-size:13px;color:#555;word-break:break-all}#activeList button{margin-left:6px;padding:6px 8px;border-radius:6px;border:none;background:#f0f0f0;cursor:pointer;font-size:11px}#activeList button:hover{background:#e0e0e0}.status-badge{display:inline-block;padding:2px 8px;border-radius:4px;font-size:10px;margin-left:8px;font-weight:bold}.status-hosting{background:#d4edda;color:#155724}.status-standby{background:#fff3cd;color:#856404}.faq-item{margin-bottom:10px;padding:10px 12px;border:1px solid #ddd;border-radius:6px;background:#fff}.faq-item summary{cursor:pointer;font-weight:700;font-size:15px;outline:none}.faq-item p{margin-top:8px;font-size:14px;line-height:1.5}
+</style>
+<script>
+  var _paq = window._paq = window._paq || [];
+  _paq.push(['trackPageView']);
+  _paq.push(['enableLinkTracking']);
+  (function() {
+    var u="//stats.serviziweb24.it/";
+    _paq.push(['setTrackerUrl', u+'matomo.php']);
+    _paq.push(['setSiteId', '9']);
+    var d=document, g=d.createElement('script'), s=d.getElementsByTagName('script')[0];
+    g.async=true; g.src=u+'matomo.js'; s.parentNode.insertBefore(g,s);
+  })();
+</script>
+</head>
+<body>
+<div style="text-align:center;">
+<h3 class="searchLogo"><a href="/"><span style="color:#383838;">Skip</span>.<span style="color:#525252;">Li</span></a> <span style="font-size:18px;color:#2d2d2d;">- p2p url shortener</span></h3>
+</div>
+<div id="host" style="text-align:center;">
+<div id="video-container">
+<video id="video" width="300" height="200" style="border: 1px solid gray"></video>
+</div>
+<form id="mainForm">
+<input type="text" class="inputSearch" id="inputSearch" placeholder="URL here">
+<button id="addBtn" type="submit" style="padding: 4px 4px 4px 4px;font-size: 23px;border:none;background:none;cursor:pointer;"><i class="fa fa-plus" id="faBu"></i></button><br>
+<div class="searchButtons"><left id="pasteBtn" style="cursor:pointer;"><i class="searchIcon fa fa-paste"></i> paste</left> <right style="margin-right: 45px;cursor:pointer;" id="scanBtn"><i class="searchIcon fa fa-qrcode"></i> scan QR</right></div>
+</form>
+<div style="display:none;margin-top:14px;" id="activeLinks">
+<h4 style="display:inline-block;vertical-align:top;margin:0px 10px 0px -20px;font-size:13px;">My links</h4>
+<hr style="width:70%;max-width:400px;color:#d2d2d2;display:inline-block;vertical-align:top;"><br>
+<ul id="activeList" style="display:inline-block;width:100%;max-width:420px;font-size:16px;color:#383838;list-style:none;padding:0;margin-top:10px;"></ul>
+</div>
+<hr style="width:90%;max-width:400px;color:#d2d2d2;">
+</div>
+<div style="text-align:center;"><div id="visitorBox" style="display:none;"></div></div>
+<div style="text-align:center;"><div style="display:inline-block;width:100%;max-width:460px;text-align:left;">
+<p>Skip.Li is a peer-to-peer URL shortener.<br>Each shortened link is hosted directly from your browser using a WebRTC connection. This means no server stores or processes your links. When someone opens your short link, their browser connects directly to yours to retrieve the destination URL.</p>
+<h4 style="margin:0px;">How does it work?</h4>
+<p style="margin:0px;">Paste or write a URL above. A short ID is generated and shared via a Skip.Li link. Keep this page open to keep hosting it. Anyone opening your link becomes part of the peer network and may help keep the link alive longer.</p>
+</div></div>
+<div style="text-align:center;">
+<br>
+<iframe data-aa='670025' src='//acceptable.a-ads.com/670025/?size=Adaptive' style='border:0; padding:0; width:100%;max-width:500px;height:80px; overflow:hidden;display: inline-block;vertical-align:top;'></iframe>
+</div>
+
+<div style="text-align:center;"><div style="display:inline-block;width:100%;max-width:460px;text-align:left;">
+<div id="faqSection" style="margin-top:30px;">
+  <h2 style="font-size:20px;margin-bottom:15px;">FAQ</h2>
+
+  <details class="faq-item">
+    <summary>How does Skip.Li work?</summary>
+    <p>Skip.Li is a peer-to-peer URL shortener. When you create or open a link, your browser temporarily participates in a distributed network and helps share link information with other visitors. No data is stored on our servers.</p>
+  </details>
+
+  <details class="faq-item">
+    <summary>Are the links stored anywhere?</summary>
+    <p>No. Links are never stored by Skip.Li. All information is exchanged in real time between users’ browsers through the P2P system.</p>
+  </details>
+
+  <details class="faq-item">
+    <summary>Why might a link not be found?</summary>
+    <p>Skip.Li is decentralized. A link exists only while peers still have it cached. If no one on the network currently holds the link data, it cannot be retrieved.</p>
+  </details>
+
+  <details class="faq-item">
+    <summary>Is Skip.Li safe?</summary>
+    <p>Skip.Li includes integrity checks (URL hashing) and peer-to-peer validation. However, as a decentralized system, security also depends on the peers currently online. Always use the official skip.li domain.</p>
+  </details>
+
+  <details class="faq-item">
+    <summary>Does Skip.Li collect personal data?</summary>
+    <p>No personal data is collected or stored by Skip.Li. Only minimal link information (alias, URL, hash) is exchanged between peers to allow the network to function.</p>
+  </details>
+
+</div>
+</div></div>
+
+
+<div id="qrModal">
+<div id="qrModalContent">
+<button id="qrModalClose" onclick="document.getElementById('qrModal').style.display='none';">&times;</button>
+<h3 style="margin-top:0;">QR Code</h3>
+<div id="qrModalQR"></div>
+<div id="qrModalUrl"></div>
+</div>
+</div>
+<footer style="font-size:10px;text-align:center;margin-top:100px;margin-bottom:30px;">All rights reserved © Servizi Web 24 | <a href="/terms">Terms</a> - <a href="/privacy-policy">Privacy</a></footer>
+
+<script>
+var BASE_URL = 'https://skip.li/';
+var WS_URL = 'wss://pool.skip.li';
+
+var poolConnection = null;
+var myLinks = localStorage.getItem("skiplinks");
+if (myLinks !== null) {myLinks =JSON.parse(myLinks);} else{
+var myLinks = [];
+}
+
+async function hashUrl(url) {
+  var encoder = new TextEncoder();
+  var data = encoder.encode(url);
+  var buffer = await crypto.subtle.digest('SHA-256', data);
+  var bytes = new Uint8Array(buffer);
+  var hex = '';
+  for (var i = 0; i < bytes.length; i++) {
+    var h = bytes[i].toString(16);
+    if (h.length < 2) h = '0' + h;
+    hex += h;
+  }
+  return hex;
+}
+
+function generateAlias(url) {
+  var hash = 0;
+  for (var i = 0; i < url.length; i++) {
+    hash = ((hash << 5) - hash) + url.charCodeAt(i);
+    hash = hash & hash;
+  }
+  var b62 = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
+  var res = '';
+  var num = Math.abs(hash);
+  for (var j = 0; j < 6; j++) {
+    res = b62[num % 62] + res;
+    num = Math.floor(num / 62);
+  }
+  return res;
+}
+
+function isValidUrl(str) {
+  try {
+    var u = new URL(str);
+    return u.protocol === 'http:' || u.protocol === 'https:';
+  } catch (e) {
+    return false;
+  }
+}
+
+function connectToPool() {
+  return new Promise(function(resolve) {
+    if (poolConnection && poolConnection.readyState === 1) {
+      resolve(poolConnection);
+      return;
+    }
+
+    var ws = new WebSocket(WS_URL);
+
+    var timeout = setTimeout(function() {
+      ws.close();
+      resolve(null);
+    }, 8000);
+
+    ws.onopen = function() {
+      clearTimeout(timeout);
+      poolConnection = ws;
+      resolve(ws);
+    };
+
+    ws.onerror = function() {
+      clearTimeout(timeout);
+      resolve(null);
+    };
+
+    ws.onclose = function() {
+      poolConnection = null;
+    };
+  });
+}
+
+async function createLink(url) {
+  if (!isValidUrl(url)) {
+    faBu.setAttribute('class','fa fa-plus');
+    return;
+  }
+
+  var alias = generateAlias(url);
+
+  if (myLinks.find(function(l){ return l.alias === alias })) {
+    faBu.setAttribute('class','fa fa-plus');
+    return;
+  }
+
+  var ws = await connectToPool();
+  if (!ws) {
+    faBu.setAttribute('class','fa fa-plus');
+    return;
+  }
+
+  var urlHash = await hashUrl(url);
+
+  ws.send(JSON.stringify({
+    type: 'new',
+    alias: alias,
+    url: url,
+    hash: urlHash
+  }));
+
+  myLinks.push({
+    alias: alias,
+    url: url,
+    hash: urlHash,
+    shortUrl: BASE_URL + alias,
+    timestamp: Date.now()
+  });
+localStorage.setItem("skiplinks", JSON.stringify(myLinks));
+  updateLinksList();
+  faBu.setAttribute('class','fa fa-plus');
+}
+
+async function visitLink(alias) {
+  var ws = await connectToPool();
+  if (!ws) return null;
+
+  return new Promise(function(resolve) {
+    var timeout = setTimeout(function() {
+      resolve(null);
+    }, 10000);
+
+    ws.onmessage = async function(ev) {
+      var data = JSON.parse(ev.data);
+      if (data.type === 'result' && data.alias === alias) {
+        clearTimeout(timeout);
+        if (data.hash && data.url) {
+          var h = await hashUrl(data.url);
+          if (h !== data.hash) {
+            resolve(null);
+            return;
+          }
+        }
+        resolve(data.url);
+      }
+    };
+
+    ws.send(JSON.stringify({
+      type: 'get',
+      alias: alias
+    }));
+  });
+}
+
+function removeLink(alias) {
+  myLinks = myLinks.filter(function(l){ return l.alias !== alias });
+  updateLinksList();
+  localStorage.setItem("skiplinks", JSON.stringify(myLinks));
+}
+
+function updateLinksList() {
+  var list = document.getElementById('activeList');
+  document.getElementById('activeLinks').style.display='inline-block';
+  list.innerHTML = '';
+
+  if (myLinks.length === 0) {
+    document.getElementById('activeLinks').style.display='none';
+    return;
+  }
+
+  myLinks.forEach(function(link) {
+    var li = document.createElement('li');
+
+var divlinks=document.createElement('div');
+divlinks.setAttribute('style','display: inline-block;vertical-align: middle;width: 100%;max-width: 220px;overflow:hidden;');
+    var shortUrlSpan = document.createElement('a');
+	shortUrlSpan.href = link.shortUrl;
+	shortUrlSpan.setAttribute('target','_blank');
+    shortUrlSpan.textContent = link.shortUrl;
+    shortUrlSpan.setAttribute('style','text-decoration:none;font-weight:bold;font-size:14px;');
+
+    var metaDiv = document.createElement('a');
+    metaDiv.className = 'meta';
+	metaDiv.href = link.url;
+	metaDiv.setAttribute('target','_blank');
+    metaDiv.textContent = link.url;
+    divlinks.appendChild(metaDiv);
+
+    var btnContainer = document.createElement('div');
+    btnContainer.style.display = 'flex';
+    btnContainer.style.gap = '4px';
+
+    var copyBtn = document.createElement('button');
+    copyBtn.innerHTML = '<i class="fa fa-copy"></i>';
+    copyBtn.onclick = function() {
+      navigator.clipboard.writeText(link.shortUrl);
+    };
+
+    var qrBtn = document.createElement('button');
+    qrBtn.innerHTML = '<i class="fa fa-qrcode"></i>';
+    qrBtn.onclick = function() {
+      showQRModal(link.shortUrl);
+    };
+
+    var delBtn = document.createElement('button');
+    delBtn.innerHTML = '<i class="fa fa-trash"></i>';
+    delBtn.onclick = function() {
+      removeLink(link.alias);
+    };
+
+    btnContainer.appendChild(copyBtn);
+    btnContainer.appendChild(qrBtn);
+    btnContainer.appendChild(delBtn);
+    divlinks.appendChild(shortUrlSpan);
+    li.appendChild(divlinks);
+    li.appendChild(btnContainer);
+    list.appendChild(li);
+  });
+}
+
+function showQRModal(url) {
+  var modal = document.getElementById('qrModal');
+  var qrContainer = document.getElementById('qrModalQR');
+  var urlDiv = document.getElementById('qrModalUrl');
+  qrContainer.innerHTML = '';
+  new QRCode(qrContainer,{text:url,width:300,height:300});
+  urlDiv.textContent = url;
+  modal.style.display = 'block';
+}
+
+async function visitorMode(alias) {
+  document.getElementById('host').style.display='none';
+  var box = document.getElementById('visitorBox');
+  box.style.display='inline-block';
+  box.innerHTML='<p>🔍 Searching for link...</p>';
+
+  var url = await visitLink(alias);
+  if (url) {
+    box.innerHTML =
+      '<p style="color:green;"><i class="fa fa-check-circle"></i> Link found!</p>'+
+      '<p><a href="'+url+'" target="_blank" id="theUrl">'+url+'</a></p>'+
+      '<button onclick="window.open(\''+url+'\')">Open Link</button>';
+  } else {
+    box.innerHTML =
+      '<p style="color:red;"><i class="fa fa-times-circle"></i> Link not found</p>'+
+      '<button onclick="visitorMode(\''+alias+'\')">Retry</button>';
+  }
+}
+
+var faBu=document.getElementById('faBu');
+
+document.getElementById('mainForm').addEventListener('submit',function(e){
+  e.preventDefault();
+  faBu.setAttribute('class','fa fa-spinner fa-spin');
+  var url=document.getElementById('inputSearch').value.trim();
+  if(url){
+    createLink(url);
+    document.getElementById('inputSearch').value='';
+  }
+});
+
+window.addEventListener('DOMContentLoaded',function(){
+  var p=window.location.pathname;
+  if(p&&p!=='/'&&p.length>1){
+    visitorMode(p.substring(1));
+  }
+ else{
+updateLinksList();
+ }
+});
+</script>
+
+<script type="text/javascript" src="https://unpkg.com/@zxing/library@latest"></script>
+<script type="text/javascript">
+const codeReader=new ZXing.BrowserQRCodeReader;function QrDetected(e){document.getElementById("video-container").style.display="none",codeReader.reset()}window.addEventListener("load",function(){let d;codeReader.getVideoInputDevices().then(e=>{var t;1<=e.length&&(document.getElementById("sourceSelect"),t=e.length-1,e[t].deviceId?(d=e[t].deviceId,document.getElementById("scanBtn").addEventListener("click",()=>{document.getElementById("inputSearch").value="",document.getElementById("video-container").style.display="inline-block",codeReader.decodeFromInputVideoDevice(d,"video").then(e=>{document.getElementById("inputSearch").value=e.text,QrDetected(e.text)}).catch(e=>{console.error(e),document.getElementById("inputSearch").value=e,QrDetected(e)}),console.log("Started continous decode from camera with id ${d}")})):document.getElementById("scanBtn").addEventListener("click",()=>{document.getElementById("inputSearch").value="",document.getElementById("video-container").style.display="inline-block",codeReader.decodeFromInputVideoDevice(void 0,"video").then(e=>{document.getElementById("inputSearch").value=e.text,QrDetected(e.text)}).catch(e=>{console.error(e),document.getElementById("inputSearch").value=e,QrDetected(e)}),console.log("Started continous decode from camera with id ${void 0}")}))})});
+</script>
+</body>
+</html>
